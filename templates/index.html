@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список сотрудников</title>
+    <style>
+        h2, h3 { font-family: 'Arial'; font-size: 14px; }
+        h2 { color: #4682B4; }
+        h3 { color: #CD5C5C; }
+    </style>
+</head>
+<body>
+    <h1>Список сотрудников</h1>
+
+    {% for i in workers %}
+        <h2>Сотрудник №{{ forloop.counter }}</h2>
+        <h3>
+            Фамилия: {{ i.surname }} <br>
+            Имя: {{ i.name }} <br>
+            Зарплата: 
+            {% if i.salary >= 50000 %}
+                <b style="color: green;">{{ i.salary }}</b> <br>
+            {% else %}
+                <b style="color: red;">{{ i.salary }}</b> <br>
+            {% endif %}
+        </h3>
+    {% endfor %}
+      <hr> <!-- Горизонтальная линия для разделения -->
+    
+    
+<hr>
+    <h1>Список клиентов</h1>
+
+    {% for client in clients %}
+        <div style="margin-bottom: 20px; font-weight: bold;">
+            <h2 style="color: #4682B4;">Клиент №{{ forloop.counter }}</h2>
+            
+            {# Проверяем, если клиент совершеннолетний #}
+            {% if client.is_adult %}
+                <div style="color: green;">
+            {% else %}
+                <div style="color: red;">
+            {% endif %}
+            
+                Фамилия: {{ client.surname }}<br>
+                Имя: {{ client.name }}<br>
+                Отчество: {{ client.patronymic }}<br>
+                Дата рождения: {{ client.birth_date|date:"d.m.Y" }}
+            </div>
+        </div>
+    {% endfor %}
